@@ -81,7 +81,14 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         var cssFriendlyWidthPercentages = AppModel.Decision.Results.Select(r => $"{(r.Score * 100).ToString("N0")}%").ToList();
-        await JSRuntime.InvokeVoidAsync("dcidr.interop.applyResultBarWidths", ".result-bar", cssFriendlyWidthPercentages);
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("dcidr.interop.applyResultBarWidths", ".result-bar", cssFriendlyWidthPercentages);
+        }
+        catch (JSException ex)
+        {
+            Console.Error.WriteLine($"Failed to apply result bar widths: {ex.Message}");
+        }
     }
 
 
@@ -126,9 +133,9 @@
 
     }
 
-    private void DownloadExcelFile()
+    private async Task DownloadExcelFile()
     {
         var excelBytes = ExcelExporter.GenerateExcel(AppModel.Decision);
-        JSRuntime.SaveAs($"{AppModel.Decision.Id}.xlsx", excelBytes);
+        await JSRuntime.SaveAs($"{AppModel.Decision.Id}.xlsx", excelBytes);
     }
 }
