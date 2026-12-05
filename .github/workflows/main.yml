@@ -23,10 +23,10 @@ jobs:
     steps:
     
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup dotnet ${{ matrix.dotnet-version  }}
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v6
       with:
         # SDK version to use. Example: 2.2.104
         dotnet-version: ${{ matrix.dotnet-version  }}
@@ -52,7 +52,7 @@ jobs:
     # deploy to azure blob storage (static website)
     - name: Upload to Azure Static Website
       if: github.ref == 'refs/heads/master'
-      uses: tibor19/static-website-deploy@v3
+      uses: tibor19/static-website-deploy@v4
       with:
         # Connection String of the Azure Storage Container
         connection-string: ${{ secrets.azureBlobStorageConnectionString }}
